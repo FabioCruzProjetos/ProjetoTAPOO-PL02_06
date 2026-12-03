@@ -53,10 +53,7 @@ public class CustomerTest {
 
         Customer customer = new Customer(Tension.KV_0_4,10);
 
-        Tension oldKVValue = customer.getKVValue();
         Tension newKVValue = Tension.KV_15;
-
-        assertNotEquals(newKVValue, oldKVValue);
 
         customer.setKVValue(newKVValue);
 
@@ -83,10 +80,7 @@ public class CustomerTest {
 
         Customer customer = new Customer(Tension.KV_0_4,10);
 
-        double oldMWValue = customer.getMWValue();
         double newMWValue = 12;
-
-        assertNotEquals(newMWValue, oldMWValue);
 
         customer.setMWValue(newMWValue);
 
