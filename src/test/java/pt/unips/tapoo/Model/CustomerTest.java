@@ -16,6 +16,30 @@ public class CustomerTest {
     }
 
     @Test
+    void createCustomerWithNullTension(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Customer customer = new Customer(null,10);
+        });
+    }
+
+    @Test
+    void createCustomerWithZeroRequeriedPower(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Customer customer = new Customer(Tension.KV_0_4,0);
+        });
+    }
+
+    @Test
+    void createCustomerWithNegativeRequeriedPower(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Customer customer = new Customer(Tension.KV_0_4,-12);
+        });
+    }
+
+    @Test
     void differentCustomersHaveDifferentID(){
 
         Customer customer1 = new Customer(Tension.KV_0_4,10);

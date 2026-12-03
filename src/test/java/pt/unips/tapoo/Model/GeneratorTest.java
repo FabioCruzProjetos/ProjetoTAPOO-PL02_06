@@ -15,6 +15,31 @@ public class GeneratorTest {
         assertEquals(60,generator.getMWValue(),0);
     }
 
+
+    @Test
+    void createGeneratorWithNullTension(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Generator generator = new Generator(null, 60);
+        });
+    }
+
+    @Test
+    void createGeneratorWithZeroRequeriedPower(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Generator generator = new Generator(Tension.KV_60, 0);
+        });
+    }
+
+    @Test
+    void createGeneratorWithNegativeRequeriedPower(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Generator generator = new Generator(Tension.KV_60, -60);
+        });
+    }
+
     @Test
     void differentGeneratorHaveDifferentID(){
 
