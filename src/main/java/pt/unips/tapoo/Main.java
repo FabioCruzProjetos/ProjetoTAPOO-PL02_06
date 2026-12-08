@@ -12,7 +12,7 @@ public class Main {
     // Doesn't extend Application so it also launches from the plain classpath
     public static void main(String[] args)
     {
-        //Application.launch(GraphApp.class, args);
+        Application.launch(GraphAppTests.class, args);
         //Testes de estrutura
         Generator g1 = new Generator(Tension.KV_15, 50);
         Customer c1 = new Customer(Tension.KV_0_4, 2);
