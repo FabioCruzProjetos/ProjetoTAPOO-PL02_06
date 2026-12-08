@@ -17,6 +17,15 @@ public class Customer extends ElectricalComponent
         this.idValue = nextIdValue++;
         this.name = getId();
     }
+    public Customer(int idValue, Tension tension, double mwRequiredPower)
+    {
+        setKVValue(tension);
+        setMWValue(mwRequiredPower);
+        this.idValue = idValue;
+        this.name = getId();
+        nextIdValue = Math.max(nextIdValue, idValue + 1);
+    }
+
 
     @Override
     public String getId()
@@ -57,6 +66,17 @@ public class Customer extends ElectricalComponent
         }
         this.kvConnectionTension = tension;
     }
+
+
+    public void setName(String name)
+    {
+        if(name == null || name.isEmpty())
+        {
+            throw new IllegalArgumentException("O nome não pode ser nulo");
+        }
+        this.name = name;
+    }
+
 
     @Override
     public boolean supportsTension(Tension tension)

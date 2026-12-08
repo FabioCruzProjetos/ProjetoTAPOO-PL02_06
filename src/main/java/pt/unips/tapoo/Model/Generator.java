@@ -18,6 +18,15 @@ public class Generator extends ElectricalComponent
                 this.name = getId();
         }
 
+        public Generator(int idValue, Tension tension, double mwMaxProduction)
+        {
+            setKvConnectTension(tension);
+            setMwMaxProduction(mwMaxProduction);
+            this.idValue = idValue;
+            this.name = getId();
+            nextIdValue = Math.max(nextIdValue, idValue + 1);
+        }
+
         @Override
         public String getId()
         {
@@ -54,6 +63,15 @@ public class Generator extends ElectricalComponent
             throw new IllegalArgumentException("A tensão não pode ser nula");
         }
         this.kvConnectTension = tension;
+    }
+
+    public void setName(String name)
+    {
+        if(name == null || name.isEmpty())
+        {
+            throw new IllegalArgumentException("O nome não pode ser nulo");
+        }
+        this.name = name;
     }
 
     @Override

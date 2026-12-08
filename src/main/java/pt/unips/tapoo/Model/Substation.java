@@ -25,6 +25,19 @@ public class Substation extends ElectricalComponent
         this.idValue = nextIdValue++;
         this.name = getId();
     }
+    public Substation(int id, List<Tension> tensions, double mwMaxCapacity)
+    {
+        if (tensions == null || tensions.isEmpty())
+        {
+            throw new IllegalArgumentException("É obrigatória pelo menos uma tensão.");
+        }
+        tensions.forEach(this::addSupportedTension);
+        setMWValue(mwMaxCapacity);
+        this.idValue = id;
+        this.name = getId();
+        nextIdValue = Math.max(nextIdValue, idValue + 1);
+    }
+
 
     @Override
     public String getId()
@@ -74,6 +87,15 @@ public class Substation extends ElectricalComponent
             throw new IllegalStateException("A subestação tem de manter uma tensão.");
         }
         kvSupportedTensions.remove(tension);
+    }
+
+    public void setName(String name)
+    {
+        if(name == null || name.isEmpty())
+        {
+            throw new IllegalArgumentException("O nome não pode ser nulo");
+        }
+        this.name = name;
     }
 
     @Override

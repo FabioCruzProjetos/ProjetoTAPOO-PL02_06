@@ -31,6 +31,8 @@ public class PowerLine
         this.isActive = true;
     }
 
+
+
     private static void validateSize(double size)
     {
         if (Double.isNaN(size) || Double.isInfinite(size) || size <= 0)
