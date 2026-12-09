@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class CustomerTest {
 
+    // Cria um consumidor com valores válidos e confirma que guarda a tensão e a potência
     @Test
     void createValidCustomer(){
         Customer customer = new Customer(Tension.KV_0_4,10);
@@ -15,6 +16,7 @@ public class CustomerTest {
         assertEquals(10,customer.getMWValue(),0);
     }
 
+    // Cria um consumidor com o id 30 e confirma que o nome fica "C30"
     @Test
     void createValidCustomerWithCustomID(){
 
@@ -29,6 +31,7 @@ public class CustomerTest {
 
     }
 
+    // Um id negativo tem de lançar exceção
     @Test
     void createCustomerWithNegativeID(){
 
@@ -38,6 +41,7 @@ public class CustomerTest {
 
     }
 
+    // O id 0 também não é válido e tem de lançar exceção
     @Test
     void createCustomerWithZeroID(){
 
@@ -46,6 +50,7 @@ public class CustomerTest {
         },"Should've Throw an Exception");
     }
 
+    // Dois consumidores com ids escolhidos diferentes não podem ficar com o mesmo nome
     @Test
     void createDifferentCustomersHaveDifferentID(){
 
@@ -56,6 +61,7 @@ public class CustomerTest {
 
     }
 
+    // Criar um consumidor sem tensão tem de lançar exceção
     @Test
     void createCustomerWithNullTension(){
 
@@ -64,6 +70,7 @@ public class CustomerTest {
         });
     }
 
+    // A potência tem de ser maior que 0, por isso 0 lança exceção
     @Test
     void createCustomerWithZeroRequeriedPower(){
 
@@ -72,6 +79,7 @@ public class CustomerTest {
         });
     }
 
+    // Uma potência negativa tem de lançar exceção
     @Test
     void createCustomerWithNegativeRequeriedPower(){
 
@@ -80,6 +88,7 @@ public class CustomerTest {
         });
     }
 
+    // Dois consumidores criados com id automático recebem ids diferentes
     @Test
     void differentCustomersHaveDifferentID(){
 
@@ -89,6 +98,7 @@ public class CustomerTest {
         assertNotEquals(customer1.getId(),customer2.getId());
     }
 
+    // Muda o nome para um valor válido e confirma a alteração
     @Test
     void changeValidName(){
         Customer customer = new Customer(46,Tension.KV_0_4,10);
@@ -102,6 +112,7 @@ public class CustomerTest {
         assertEquals(newName,customer.getName());
     }
 
+    // Um nome nulo lança exceção e o nome antigo mantém-se
     @Test
     void changeNullName(){
 
@@ -118,6 +129,7 @@ public class CustomerTest {
         assertEquals(oldName,customer.getName());
     }
 
+    // Um nome vazio lança exceção e o nome antigo mantém-se
     @Test
     void changeEmptyName(){
 
@@ -134,6 +146,7 @@ public class CustomerTest {
         assertEquals(oldName,customer.getName());
     }
 
+    // Muda a tensão de ligação e confirma o novo valor
     @Test
     void changeValidKVValue(){
 
@@ -146,6 +159,7 @@ public class CustomerTest {
         assertEquals(newKVValue, customer.getKVValue());
     }
 
+    // Uma tensão nula lança exceção e a tensão antiga mantém-se
     @Test
     void changeInvalidKVValue(){
 
@@ -161,6 +175,7 @@ public class CustomerTest {
         assertEquals(oldKVValue, customer.getKVValue());
     }
 
+    // Muda a potência para um valor válido e confirma o novo valor
     @Test
     void changeValidMWValue(){
 
@@ -173,6 +188,7 @@ public class CustomerTest {
         assertEquals(newMWValue, customer.getMWValue());
     }
 
+    // Potências negativas ou 0 lançam exceção e a potência antiga mantém-se
     @Test
     void changeInvalidMWValue(){
 
@@ -196,6 +212,7 @@ public class CustomerTest {
 
     }
 
+    // Um consumidor de 0,4 kV aceita 0,4 kV e recusa 15 kV e 60 kV
     @Test
     void supportsValidTension(){
 
