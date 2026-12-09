@@ -17,6 +17,49 @@ public class GeneratorTest {
 
 
     @Test
+    void createValidGeneratorWithCustomID(){
+
+        int customID = 30;
+        Generator generator = new Generator(customID,Tension.KV_0_4,10);
+        String finalName = "G" + customID;
+
+        assertNotNull(generator);
+        assertEquals(finalName,generator.getName());
+        assertEquals(Tension.KV_0_4,generator.getKVValue());
+        assertEquals(10,generator.getMWValue(),0);
+
+    }
+
+    @Test
+    void createGeneratorWithNegativeID(){
+
+        assertThrows(Exception.class, () -> {
+            Generator generator = new Generator(-5,Tension.KV_0_4,10);
+        },"Should've Throw an Exception");
+
+    }
+
+    @Test
+    void createGeneratorWithZeroID(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Generator generator = new Generator(0,Tension.KV_0_4,10);
+        },"Should've Throw an Exception");
+    }
+
+    @Test
+    void createDifferentGeneratorsHaveDifferentID(){
+
+        Generator generator1 = new Generator(40,Tension.KV_0_4,10);
+        Generator generator2 = new Generator(70,Tension.KV_0_4,10);
+
+        assertNotEquals(generator2.getName(),generator1.getName());
+
+    }
+
+
+
+    @Test
     void createGeneratorWithNullTension(){
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -47,6 +90,52 @@ public class GeneratorTest {
         Generator generator2 = new Generator(Tension.KV_0_4, 30);
 
         assertNotEquals(generator1.getId(),generator2.getId());
+    }
+
+
+    @Test
+    void changeValidName(){
+        Generator generator = new Generator(46,Tension.KV_0_4,10);
+
+        String newName = "NewName";
+        String oldName = generator.getName();
+
+        generator.setName(newName);
+
+        assertNotEquals(newName,oldName);
+        assertEquals(newName,generator.getName());
+    }
+
+    @Test
+    void changeNullName(){
+
+        Generator generator = new Generator(43,Tension.KV_0_4,10);
+
+        String newName = null;
+        String oldName = generator.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            generator.setName(newName);
+        });
+
+        assertNotEquals(newName,generator.getName());
+        assertEquals(oldName,generator.getName());
+    }
+
+    @Test
+    void changeEmptyName(){
+
+        Generator generator = new Generator(43,Tension.KV_0_4,10);
+
+        String newName = "";
+        String oldName = generator.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            generator.setName(newName);
+        });
+
+        assertNotEquals(newName,generator.getName());
+        assertEquals(oldName,generator.getName());
     }
 
     @Test

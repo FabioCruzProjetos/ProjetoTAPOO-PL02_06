@@ -16,6 +16,47 @@ public class CustomerTest {
     }
 
     @Test
+    void createValidCustomerWithCustomID(){
+
+        int customID = 30;
+        Customer customer = new Customer(customID,Tension.KV_0_4,10);
+        String finalName = "C" + customID;
+
+        assertNotNull(customer);
+        assertEquals(finalName,customer.getName());
+        assertEquals(Tension.KV_0_4,customer.getKVValue());
+        assertEquals(10,customer.getMWValue(),0);
+
+    }
+
+    @Test
+    void createCustomerWithNegativeID(){
+
+        assertThrows(Exception.class, () -> {
+            Customer customer = new Customer(-5,Tension.KV_0_4,10);
+        },"Should've Throw an Exception");
+
+    }
+
+    @Test
+    void createCustomerWithZeroID(){
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            Customer customer = new Customer(0,Tension.KV_0_4,10);
+        },"Should've Throw an Exception");
+    }
+
+    @Test
+    void createDifferentCustomersHaveDifferentID(){
+
+        Customer customer1 = new Customer(40,Tension.KV_0_4,10);
+        Customer customer2 = new Customer(70,Tension.KV_0_4,10);
+
+        assertNotEquals(customer2.getName(),customer1.getName());
+
+    }
+
+    @Test
     void createCustomerWithNullTension(){
 
         assertThrows(IllegalArgumentException.class, () -> {
@@ -46,6 +87,51 @@ public class CustomerTest {
         Customer customer2 = new Customer(Tension.KV_0_4,12);
 
         assertNotEquals(customer1.getId(),customer2.getId());
+    }
+
+    @Test
+    void changeValidName(){
+        Customer customer = new Customer(46,Tension.KV_0_4,10);
+
+        String newName = "NewName";
+        String oldName = customer.getName();
+
+        customer.setName(newName);
+
+        assertNotEquals(newName,oldName);
+        assertEquals(newName,customer.getName());
+    }
+
+    @Test
+    void changeNullName(){
+
+        Customer customer = new Customer(43,Tension.KV_0_4,10);
+
+        String newName = null;
+        String oldName = customer.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            customer.setName(newName);
+        });
+
+        assertNotEquals(newName,customer.getName());
+        assertEquals(oldName,customer.getName());
+    }
+
+    @Test
+    void changeEmptyName(){
+
+        Customer customer = new Customer(43,Tension.KV_0_4,10);
+
+        String newName = "";
+        String oldName = customer.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            customer.setName(newName);
+        });
+
+        assertNotEquals(newName,customer.getName());
+        assertEquals(oldName,customer.getName());
     }
 
     @Test

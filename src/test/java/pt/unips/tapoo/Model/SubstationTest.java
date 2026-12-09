@@ -28,6 +28,56 @@ public class SubstationTest {
     }
 
     @Test
+    void createValidSubstationWithCustomID(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        int customID = 30;
+        String customName = "S" + customID;
+
+        Substation substation = new Substation(customID,tensionSet,100);
+
+        assertNotNull(substation);
+        assertEquals(customName,substation.getName());
+        assertTrue(substation.getSupportedTensions().contains(Tension.KV_60));
+        assertTrue(substation.getSupportedTensions().contains(Tension.KV_15));
+        assertEquals(100, substation.getMWValue());
+
+    }
+    @Test
+    void createValidSubstationWithNegativeID(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        int customID = -30;
+
+        assertThrows(Exception.class, () -> {
+            Substation substation = new Substation(customID,tensionSet,100);
+        },"Should've Throw an Exception");
+
+    }
+
+    @Test
+    void createValidSubstationWithZeroID(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        int customID = 0;
+
+        assertThrows(Exception.class, () -> {
+            Substation substation = new Substation(customID,tensionSet,100);
+        },"Should've Throw an Exception");
+
+    }
+
+
+    @Test
     void createSubstationWithZeroSupportedTensions(){
 
         List<Tension> tensionSet = new ArrayList<>();
@@ -79,6 +129,66 @@ public class SubstationTest {
 
         assertNotEquals(substation2.getId(),substation1.getId());
     }
+
+    @Test
+    void changeValidName(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        String newName = "new Name";
+        String oldName = substation.getName();
+
+        substation.setName(newName);
+
+        assertNotEquals(newName,oldName);
+        assertEquals(newName,substation.getName());
+    }
+
+    @Test
+    void changeNullName(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        String newName = null;
+        String oldName = substation.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            substation.setName(newName);
+        });
+
+        assertNotEquals(newName,oldName);
+        assertEquals(oldName,substation.getName());
+    }
+
+    @Test
+    void changeEmptyName(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        String newName = "";
+        String oldName = substation.getName();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            substation.setName(newName);
+        });
+
+        assertNotEquals(newName,oldName);
+        assertEquals(oldName,substation.getName());
+    }
+
+
 
     @Test
     void changeValidMWValue(){
