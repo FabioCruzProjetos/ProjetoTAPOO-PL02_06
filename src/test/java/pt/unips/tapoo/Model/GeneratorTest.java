@@ -4,8 +4,10 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class GeneratorTest {
 
+    // Cria um gerador com valores válidos e confirma que guarda a tensão e a potência
     @Test
     void createValidGenerator(){
         Generator generator = new Generator(Tension.KV_60, 60);
@@ -15,7 +17,7 @@ public class GeneratorTest {
         assertEquals(60,generator.getMWValue(),0);
     }
 
-
+    // Cria um gerador com o id 30 e confirma que o nome fica "G30"
     @Test
     void createValidGeneratorWithCustomID(){
 
@@ -30,6 +32,7 @@ public class GeneratorTest {
 
     }
 
+    // Um id negativo tem de lançar exceção
     @Test
     void createGeneratorWithNegativeID(){
 
@@ -39,6 +42,7 @@ public class GeneratorTest {
 
     }
 
+    // O id 0 também não é válido e tem de lançar exceção
     @Test
     void createGeneratorWithZeroID(){
 
@@ -47,6 +51,7 @@ public class GeneratorTest {
         },"Should've Throw an Exception");
     }
 
+    // Dois geradores com ids escolhidos diferentes não podem ficar com o mesmo nome
     @Test
     void createDifferentGeneratorsHaveDifferentID(){
 
@@ -58,7 +63,7 @@ public class GeneratorTest {
     }
 
 
-
+    // Criar um gerador sem tensão tem de lançar exceção
     @Test
     void createGeneratorWithNullTension(){
 
@@ -67,6 +72,7 @@ public class GeneratorTest {
         });
     }
 
+    // A potência tem de ser maior que 0, por isso 0 lança exceção
     @Test
     void createGeneratorWithZeroRequeriedPower(){
 
@@ -75,6 +81,7 @@ public class GeneratorTest {
         });
     }
 
+    // Uma potência negativa tem de lançar exceção
     @Test
     void createGeneratorWithNegativeRequeriedPower(){
 
@@ -83,6 +90,7 @@ public class GeneratorTest {
         });
     }
 
+    // Dois geradores criados com id automático recebem ids diferentes
     @Test
     void differentGeneratorHaveDifferentID(){
 
@@ -92,7 +100,7 @@ public class GeneratorTest {
         assertNotEquals(generator1.getId(),generator2.getId());
     }
 
-
+    // Muda o nome para um valor válido e confirma a alteração
     @Test
     void changeValidName(){
         Generator generator = new Generator(46,Tension.KV_0_4,10);
@@ -106,6 +114,7 @@ public class GeneratorTest {
         assertEquals(newName,generator.getName());
     }
 
+    // Um nome nulo lança exceção e o nome antigo mantém-se
     @Test
     void changeNullName(){
 
@@ -122,6 +131,7 @@ public class GeneratorTest {
         assertEquals(oldName,generator.getName());
     }
 
+    // Um nome vazio lança exceção e o nome antigo mantém-se
     @Test
     void changeEmptyName(){
 
@@ -138,6 +148,7 @@ public class GeneratorTest {
         assertEquals(oldName,generator.getName());
     }
 
+    // Muda a tensão de ligação e confirma o novo valor
     @Test
     void changeValidKVValue(){
 
@@ -153,6 +164,7 @@ public class GeneratorTest {
         assertEquals(newKVValue, generator.getKVValue());
     }
 
+    // Uma tensão nula lança exceção e a tensão antiga mantém-se
     @Test
     void changeInvalidKVValue(){
 
@@ -168,6 +180,7 @@ public class GeneratorTest {
         assertEquals(oldKVValue, generator.getKVValue());
     }
 
+    // Muda a potência para um valor válido e confirma o novo valor
     @Test
     void changeValidMWValue(){
 
@@ -183,6 +196,7 @@ public class GeneratorTest {
         assertEquals(newMWValue, generator.getMWValue());
     }
 
+    // Potências negativas ou 0 lançam exceção e a potência antiga mantém-se
     @Test
     void changeInvalidMWValue(){
 
@@ -206,6 +220,7 @@ public class GeneratorTest {
 
     }
 
+    // Um gerador de 60 kV aceita 60 kV e recusa 0,4 kV e 15 kV
     @Test
     void supportsValidTension(){
 
