@@ -1,52 +1,97 @@
 package pt.unips.tapoo.Model;
 
+/**
+ * Gerador. Só se liga a subestações, e a linha tem de ter a mesma tensão que ele.
+ *
+ * Quando não é dado um id, recebe o seguinte da sequência ({@code G1}, {@code G2}...).
+ */
 public class Generator extends ElectricalComponent
 {
-        private static int nextIdValue = 1;
+    /** Próximo número livre para um gerador criado sem id. */
+    private static int nextIdValue = 1;
 
-        private final int idValue;
-        private final char idChar = 'G';
-        private String name;
-        private double mwMaxProduction;
-        private Tension kvConnectTension;
+    private final int idValue;
+    private final char idChar = 'G';
+    private String name;
+    private double mwMaxProduction;
+    private Tension kvConnectTension;
 
-        public Generator(Tension tension, double mwMaxProduction)
-        {
-                setKvConnectTension(tension);
-                setMwMaxProduction(mwMaxProduction);
-                this.idValue = nextIdValue++;
-                this.name = getId();
-        }
+    /**
+     * Cria um gerador com o próximo id livre. O nome começa igual ao id.
+     *
+     * @param tension tensão
+     * @param mwMaxProduction potência máxima, em MW
+     * @throws IllegalArgumentException se a tensão for nula ou a potência for zero ou negativa
+     */
+    public Generator(Tension tension, double mwMaxProduction)
+    {
+        setKvConnectTension(tension);
+        setMwMaxProduction(mwMaxProduction);
+        this.idValue = nextIdValue++;
+        this.name = getId();
+    }
 
-        public Generator(int idValue, Tension tension, double mwMaxProduction)
-        {
-            setKvConnectTension(tension);
-            setMwMaxProduction(mwMaxProduction);
-            this.idValue = idValue;
-            this.name = getId();
-            nextIdValue = Math.max(nextIdValue, idValue + 1);
-        }
+    /**
+     * Cria um gerador com um id escolhido, como acontece ao importar um ficheiro ou ao desfazer uma remoção. Se o id for maior do que os já
+     * usados, o contador salta para a frente dele.
+     *
+     * @param idValue número do id
+     * @param tension tensão de ligação
+     * @param mwMaxProduction potência máxima, em MW
+     * @throws IllegalArgumentException se a tensão for nula ou a potência for zero ou negativa
+     */
+    public Generator(int idValue, Tension tension, double mwMaxProduction)
+    {
+        setKvConnectTension(tension);
+        setMwMaxProduction(mwMaxProduction);
+        this.idValue = idValue;
+        this.name = getId();
+        nextIdValue = Math.max(nextIdValue, idValue + 1);
+    }
 
-        @Override
-        public String getId()
+    /**
+     * {@inheritDoc}
+     *
+     * @return id no formato {@code G<n>}
+     */
+    @Override
+    public String getId()
         {
             return String.format("%c%d", idChar, idValue);
         }
 
+    /** {@inheritDoc} */
     @Override
     public String getName() {
         return name;
     }
+
+    /**
+     * Tensão a que o gerador se liga.
+     *
+     * @return tensão de ligação
+     */
     public Tension getKVValue()
     {
         return kvConnectTension;
     }
 
+    /**
+     * Potência máxima que o gerador consegue produzir.
+     *
+     * @return potência em MW
+     */
     public double getMWValue()
     {
         return mwMaxProduction;
     }
 
+    /**
+     * Muda a potência máxima.
+     *
+     * @param mw nova potência, em MW
+     * @throws IllegalArgumentException se {@code mw} for zero ou negativo
+     */
     public void setMwMaxProduction(double mw)
     {
         if(mw <= 0)
@@ -56,6 +101,12 @@ public class Generator extends ElectricalComponent
         this.mwMaxProduction = mw;
     }
 
+    /**
+     * Muda a tensão de ligação. Não verifica as linhas que já estão ligadas ao gerador.
+     *
+     * @param tension nova tensão
+     * @throws IllegalArgumentException se {@code tension} for nula
+     */
     public void setKvConnectTension(Tension tension)
     {
         if(tension == null)
@@ -65,6 +116,12 @@ public class Generator extends ElectricalComponent
         this.kvConnectTension = tension;
     }
 
+    /**
+     * Muda o nome. O id fica igual.
+     *
+     * @param name novo nome
+     * @throws IllegalArgumentException se o nome for nulo ou vazio
+     */
     public void setName(String name)
     {
         if(name == null || name.isEmpty())
@@ -74,6 +131,12 @@ public class Generator extends ElectricalComponent
         this.name = name;
     }
 
+    /**
+     * Só aceita a própria tensão de ligação.
+     *
+     * @param tension tensão da linha
+     * @return {@code true} se for igual à tensão de ligação
+     */
     @Override
     public boolean supportsTension(Tension tension)
     {

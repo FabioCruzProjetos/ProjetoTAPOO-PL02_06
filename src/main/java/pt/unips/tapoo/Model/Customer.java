@@ -1,7 +1,13 @@
 package pt.unips.tapoo.Model;
 
+/**
+ * Consumidor, que é o ponto da rede que precisa receber energia. Tal como o gerador, liga-se só a subestações e com a sua própria tensão.
+ *
+ * Os ids seguem a sequência {@code C1}, {@code C2}...
+ */
 public class Customer extends ElectricalComponent
 {
+    /** Próximo número livre para um consumidor criado sem id. */
     private static int nextIdValue = 1;
 
     private final char idChar = 'C';
@@ -10,6 +16,13 @@ public class Customer extends ElectricalComponent
     private double mwRequiredPower;
     private Tension kvConnectionTension;
 
+    /**
+     * Cria um consumidor com o próximo id livre e com o nome igual ao id.
+     *
+     * @param tension tensão de ligação
+     * @param mwRequiredPower potência que precisa, em MW
+     * @throws IllegalArgumentException se a tensão for nula ou a potência for zero ou negativa
+     */
     public Customer(Tension tension, double mwRequiredPower)
     {
         setKVValue(tension);
@@ -17,6 +30,16 @@ public class Customer extends ElectricalComponent
         this.idValue = nextIdValue++;
         this.name = getId();
     }
+
+
+    /**
+     * Versão com id escolhido, usada na importação e no undo (FUTURAMENTE). O contador avança se for preciso, para não voltar a dar este id.
+     *
+     * @param idValue número do id ({@code 3} dá {@code C3})
+     * @param tension tensão de ligação
+     * @param mwRequiredPower potência de que precisa, em MW
+     * @throws IllegalArgumentException se a tensão for nula ou a potência for zero ou negativa
+     */
     public Customer(int idValue, Tension tension, double mwRequiredPower)
     {
         setKVValue(tension);
@@ -26,29 +49,50 @@ public class Customer extends ElectricalComponent
         nextIdValue = Math.max(nextIdValue, idValue + 1);
     }
 
-
+    /**
+     * {@inheritDoc}
+     *
+     * @return id no formato {@code C<n>}
+     */
     @Override
     public String getId()
     {
         return "" + idChar + idValue;
     }
 
+    /** {@inheritDoc} */
     @Override
     public String getName()
     {
         return name;
     }
 
+    /**
+     * Tensão a que o consumidor se liga.
+     *
+     * @return tensão de ligação
+     */
     public Tension getKVValue()
     {
         return kvConnectionTension;
     }
 
+    /**
+     * Potência que o consumidor pede à rede.
+     *
+     * @return potência em MW
+     */
     public double getMWValue()
     {
         return mwRequiredPower;
     }
 
+    /**
+     * Muda a potência pedida.
+     *
+     * @param mw nova potência, em MW
+     * @throws IllegalArgumentException se {@code mw} for zero ou negativo
+     */
     public void setMWValue(double mw)
     {
         if (mw <= 0)
@@ -58,6 +102,12 @@ public class Customer extends ElectricalComponent
         this.mwRequiredPower = mw;
     }
 
+    /**
+     * Muda a tensão de ligação, sem olhar para as linhas já ligadas.
+     *
+     * @param tension nova tensão
+     * @throws IllegalArgumentException se {@code tension} for nula
+     */
     public void setKVValue(Tension tension)
     {
         if (tension == null)
@@ -67,7 +117,13 @@ public class Customer extends ElectricalComponent
         this.kvConnectionTension = tension;
     }
 
-
+    /**
+     * Dá um novo nome ao consumidor.
+     * O id não muda.
+     *
+     * @param name novo nome
+     * @throws IllegalArgumentException se o nome for nulo ou vazio
+     */
     public void setName(String name)
     {
         if(name == null || name.isEmpty())
@@ -77,7 +133,12 @@ public class Customer extends ElectricalComponent
         this.name = name;
     }
 
-
+    /**
+     * Só aceita a própria tensão de ligação, tal como o gerador.
+     *
+     * @param tension tensão da linha
+     * @return {@code true} se for igual à tensão de ligação
+     */
     @Override
     public boolean supportsTension(Tension tension)
     {
