@@ -9,8 +9,10 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class SubstationTest {
 
+    // Cria uma subestação com valores válidos e confirma as tensões e a capacidade
     @Test
     void createValidSubstation(){
 
@@ -27,6 +29,7 @@ public class SubstationTest {
 
     }
 
+    // Cria uma subestação com id escolhido e confirma que o nome corresponde
     @Test
     void createValidSubstationWithCustomID(){
 
@@ -46,6 +49,8 @@ public class SubstationTest {
         assertEquals(100, substation.getMWValue());
 
     }
+
+    // Um id negativo tem de lançar exceção
     @Test
     void createValidSubstationWithNegativeID(){
 
@@ -61,6 +66,7 @@ public class SubstationTest {
 
     }
 
+    // O id 0 também não é válido e tem de lançar exceção
     @Test
     void createValidSubstationWithZeroID(){
 
@@ -76,7 +82,7 @@ public class SubstationTest {
 
     }
 
-
+    // Uma subestação sem nenhuma tensão não é válida e lança exceção
     @Test
     void createSubstationWithZeroSupportedTensions(){
 
@@ -85,6 +91,8 @@ public class SubstationTest {
             Substation substation = new Substation(tensionSet,100);
         });
     }
+
+    // Passar a lista de tensões a null lança exceção
     @Test
     void createSubstationWithNullSupportedTensions(){
 
@@ -93,6 +101,7 @@ public class SubstationTest {
         });
     }
 
+    // A capacidade tem de ser maior que 0, por isso 0 lança exceção
     @Test
     void createSubstationZeroMaxCapacity(){
 
@@ -105,6 +114,7 @@ public class SubstationTest {
         });
     }
 
+    // Uma capacidade negativa tem de lançar exceção
     @Test
     void createSubstationNegativeMaxCapacity(){
 
@@ -117,6 +127,7 @@ public class SubstationTest {
         });
     }
 
+    // Duas subestações criadas com id automático recebem ids diferentes
     @Test
     void differentSubstationsHaveDifferentIDs(){
 
@@ -130,6 +141,7 @@ public class SubstationTest {
         assertNotEquals(substation2.getId(),substation1.getId());
     }
 
+    // Muda o nome para um valor válido e confirma a alteração
     @Test
     void changeValidName(){
 
@@ -148,6 +160,7 @@ public class SubstationTest {
         assertEquals(newName,substation.getName());
     }
 
+    // Um nome nulo lança exceção e o nome antigo mantém-se
     @Test
     void changeNullName(){
 
@@ -168,6 +181,7 @@ public class SubstationTest {
         assertEquals(oldName,substation.getName());
     }
 
+    // Um nome vazio lança exceção e o nome antigo mantém-se
     @Test
     void changeEmptyName(){
 
@@ -188,8 +202,7 @@ public class SubstationTest {
         assertEquals(oldName,substation.getName());
     }
 
-
-
+    // Muda a capacidade para um valor válido e confirma o novo valor
     @Test
     void changeValidMWValue(){
 
@@ -206,6 +219,7 @@ public class SubstationTest {
         assertEquals(newValue,substation1.getMWValue());
     }
 
+    // Uma capacidade inválida lança exceção e a antiga mantém-se
     @Test
     void changeInvalidMWValue(){
 
@@ -246,6 +260,7 @@ public class SubstationTest {
         assertEquals(100, substation1.getMWValue());
     }
 
+    // A lista devolvida é uma cópia com as mesmas tensões, não a lista original
     @Test
     void getSupportedTensionsReturnsANewList(){
 
@@ -264,6 +279,7 @@ public class SubstationTest {
 
     }
 
+    // Junta uma tensão nova e confirma que passa a ser suportada
     @Test
     void addValidTension(){
 
@@ -285,6 +301,7 @@ public class SubstationTest {
 
     }
 
+    // Juntar uma tensão nula lança exceção e a lista fica igual
     @Test
     void addInvalidTension(){
 
@@ -305,6 +322,8 @@ public class SubstationTest {
         assertEquals(sizeAfter, sizeBefore );
 
     }
+
+    // Juntar uma tensão que já existe não a duplica
     @Test
     void addRepeatedTension(){
 
@@ -325,6 +344,7 @@ public class SubstationTest {
 
     }
 
+    // Com várias tensões, remover uma funciona e ela deixa de ser suportada
     @Test
     void removeValidTensionWithMoreThanOneTension() {
 
@@ -350,6 +370,7 @@ public class SubstationTest {
 
     }
 
+    // A última tensão não pode ser removida: lança exceção e a lista fica igual
     @Test
     void removeValidTensionWitOneTension() {
 
@@ -371,6 +392,7 @@ public class SubstationTest {
 
     }
 
+    // Remover uma tensão que a subestação não tem não altera a lista
     @Test
     void removeInValidTensionWithMoreThanOneTension(){
 
@@ -391,6 +413,7 @@ public class SubstationTest {
 
     }
 
+    // O mesmo, mas numa subestação com uma só tensão
     @Test
     void removeInValidTensionOneTension(){
 
@@ -410,6 +433,7 @@ public class SubstationTest {
 
     }
 
+    // Uma subestação de 60 e 15 kV aceita essas duas e recusa 0,4 kV
     @Test
     void supportsValidTension(){
 
