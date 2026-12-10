@@ -3,9 +3,7 @@ package pt.unips.tapoo.Model;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -47,6 +45,7 @@ public class SubstationTest {
         assertTrue(substation.getSupportedTensions().contains(Tension.KV_60));
         assertTrue(substation.getSupportedTensions().contains(Tension.KV_15));
         assertEquals(100, substation.getMWValue());
+        assertEquals(customID,substation.getId());
 
     }
 
@@ -60,8 +59,8 @@ public class SubstationTest {
 
         int customID = -30;
 
-        assertThrows(Exception.class, () -> {
-            Substation substation = new Substation(customID,tensionSet,100);
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,tensionSet,100);
         },"Should've Throw an Exception");
 
     }
@@ -76,8 +75,8 @@ public class SubstationTest {
 
         int customID = 0;
 
-        assertThrows(Exception.class, () -> {
-            Substation substation = new Substation(customID,tensionSet,100);
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,tensionSet,100);
         },"Should've Throw an Exception");
 
     }
@@ -88,7 +87,7 @@ public class SubstationTest {
 
         List<Tension> tensionSet = new ArrayList<>();
         assertThrows(IllegalArgumentException.class, () -> {
-            Substation substation = new Substation(tensionSet,100);
+            new Substation(tensionSet,100);
         });
     }
 
@@ -97,7 +96,7 @@ public class SubstationTest {
     void createSubstationWithNullSupportedTensions(){
 
         assertThrows(IllegalArgumentException.class, () -> {
-            Substation substation = new Substation(null,100);
+           new Substation(null,100);
         });
     }
 
@@ -110,7 +109,7 @@ public class SubstationTest {
         tensionSet.add(Tension.KV_15);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            Substation substation = new Substation(tensionSet,0);
+            new Substation(tensionSet,0);
         });
     }
 
@@ -123,7 +122,7 @@ public class SubstationTest {
         tensionSet.add(Tension.KV_15);
 
         assertThrows(IllegalArgumentException.class, () -> {
-            Substation substation = new Substation(tensionSet,-100);
+             new Substation(tensionSet,-100);
         });
     }
 
@@ -446,7 +445,216 @@ public class SubstationTest {
         assertFalse(substation1.supportsTension(Tension.KV_0_4));
         assertTrue(substation1.supportsTension(Tension.KV_15));
         assertTrue(substation1.supportsTension(Tension.KV_60));
+        assertFalse(substation1.supportsTension(null));
 
+    }
+
+    @Test
+    void defaultSubstationHaveCorrectName(){
+
+        Substation substation = new Substation(List.of(Tension.KV_60),100);
+
+        assertEquals("S" + substation.getId(),substation.getName());
+    }
+
+    @Test
+    void createSubstationWithCustomIDAndNullTensions(){
+
+        Substation initial = new Substation(List.of(Tension.KV_60),100);
+
+        int customID = initial.getId() + 1;
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,null,100);
+        });
+    }
+
+    @Test
+    void createSubstationWithCustomIDAndEmptyTensions(){
+
+        Substation initial = new Substation(List.of(Tension.KV_60),100);
+
+        int customID = initial.getId() + 1;
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,new ArrayList<>(),100);
+        });
+    }
+
+    @Test
+    void createSubstationWithCustomIDAndZeroMWValue(){
+
+        Substation initial = new Substation(List.of(Tension.KV_60),100);
+
+        int customID = initial.getId() + 1;
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,List.of(Tension.KV_60),0);
+        });
+    }
+
+    @Test
+    void createSubstationWithCustomIDAndNegativeMWValue(){
+
+        Substation initial = new Substation(List.of(Tension.KV_60),100);
+
+        int customID = initial.getId() + 1;
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,List.of(Tension.KV_60),-100);
+        });
+    }
+
+    @Test
+    void createCustomSubstationAndDefaultSubstationHaveSuccessiveIDs(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation initial = new Substation(tensionSet,100);
+
+        int customID = initial.getId() + 10;
+
+        Substation substation1 = new Substation(customID,tensionSet,100);
+        Substation substation2 = new Substation(tensionSet,100);
+
+        assertEquals(substation1.getId() + 1,substation2.getId());
+    }
+
+    @Test
+    void createDefaultSubstationsHaveSuccessiveIDs(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation1 = new Substation(tensionSet,100);
+        Substation substation2 = new Substation(tensionSet,100);
+
+        assertEquals(substation1.getId() + 1,substation2.getId());
+    }
+
+    @Test
+    void createLowerCustomIDDoesNotDecreaseCounter(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation1 = new Substation(tensionSet,100);
+
+        int higherId = substation1.getId() + 10;
+        int lowerId = substation1.getId() + 5;
+
+        Substation substation2 = new Substation(higherId,tensionSet,100);
+        Substation substation3 = new Substation(lowerId,tensionSet,100);
+        Substation substation4 = new Substation(tensionSet,100);
+
+        assertEquals(substation2.getId() + 1,substation4.getId());
+        assertTrue(substation4.getId() > substation3.getId());
+    }
+
+    @Test
+    void changeNameDontChangeTheID(){
+
+        Substation substation = new Substation(List.of(Tension.KV_60),100);
+
+        int idBefore = substation.getId();
+        String nameBefore = substation.getName();
+
+        String newName = "New Name";
+        substation.setName(newName);
+
+        int idAfter = substation.getId();
+        String nameAfter = substation.getName();
+
+        assertEquals(idBefore,idAfter);
+        assertNotEquals(nameBefore,nameAfter);
+        assertEquals(newName,substation.getName());
+    }
+
+    @Test
+    void createSubstationWithNullTension(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(null);
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(tensionSet,100);
+        });
+    }
+
+    @Test
+    void createSubstationWithCustomIDAndNullTension(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(null);
+
+        Substation initial = new Substation(List.of(Tension.KV_60),100);
+
+        int customID = initial.getId() + 1;
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            new Substation(customID,tensionSet,100);
+        });
+    }
+
+    @Test
+    void getSupportedTensionsReturnsUnmodifiableList(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        List<Tension> newTensions = substation.getSupportedTensions();
+
+        assertThrows(UnsupportedOperationException.class, () -> {
+            newTensions.add(Tension.KV_0_4);
+        });
+
+        assertEquals(2,substation.getSupportedTensions().size());
+    }
+
+    @Test
+    void changingOriginalListDoesNotChangeSupportedTensions(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        tensionSet.clear();
+
+        assertEquals(2,substation.getSupportedTensions().size());
+        assertTrue(substation.supportsTension(Tension.KV_60));
+        assertTrue(substation.supportsTension(Tension.KV_15));
+    }
+
+    @Test
+    void supportsTensionAfterChange(){
+
+        List<Tension> tensionSet = new ArrayList<>();
+        tensionSet.add(Tension.KV_60);
+        tensionSet.add(Tension.KV_15);
+
+        Substation substation = new Substation(tensionSet,100);
+
+        assertTrue(substation.supportsTension(Tension.KV_60));
+        assertTrue(substation.supportsTension(Tension.KV_15));
+        assertFalse(substation.supportsTension(Tension.KV_0_4));
+
+        substation.addSupportedTension(Tension.KV_0_4);
+        substation.removeSupportedTension(Tension.KV_60);
+
+        assertFalse(substation.supportsTension(Tension.KV_60));
+        assertTrue(substation.supportsTension(Tension.KV_15));
+        assertTrue(substation.supportsTension(Tension.KV_0_4));
     }
 
 
