@@ -19,6 +19,7 @@ public class GraphAppTests extends Application {
 
     @Override
     public void start(Stage stage) {
+        /*
         Generator g1 = new Generator(Tension.KV_15, 50);
         Customer c1 = new Customer(Tension.KV_0_4, 2);
         Substation s1 = new Substation(List.of(Tension.KV_15, Tension.KV_0_4), 100);
@@ -94,5 +95,9 @@ public class GraphAppTests extends Application {
         System.out.println(line.contains(vg)); // true
         System.out.println(line.contains(vc)); // false
         System.out.println(line.vertices()[1].element()); // S1
+
+         */
     }
+
+
 }

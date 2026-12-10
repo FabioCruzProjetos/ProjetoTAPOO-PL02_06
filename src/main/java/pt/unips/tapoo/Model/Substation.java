@@ -3,6 +3,7 @@ package pt.unips.tapoo.Model;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
+import java.util.HashSet;
 
 /**
  * Subestação. É o único componente que pode ter várias tensões, e é por isso que serve de ponte entre níveis.
@@ -12,6 +13,7 @@ import java.util.Set;
  */
 public class Substation extends ElectricalComponent
 {
+    private static final Set<Integer> usedIds = new HashSet<>();
     /** Próximo número livre para uma subestação criada sem id. */
     private static int nextIdValue = 1;
 
@@ -35,11 +37,16 @@ public class Substation extends ElectricalComponent
         {
             throw new IllegalArgumentException("É obrigatória pelo menos uma tensão.");
         }
+
         tensions.forEach(this::addSupportedTension);
         setMWValue(mwMaxCapacity);
+
         this.idValue = nextIdValue++;
-        this.name = getId();
+        usedIds.add(this.idValue);
+
+        this.name = getName();
     }
+
     /**
      * Cria uma subestação com um id escolhido (importação, undo).
      * O contador passa à frente deste id, se ainda não tiver passado.
@@ -51,14 +58,29 @@ public class Substation extends ElectricalComponent
      */
     public Substation(int id, List<Tension> tensions, double mwMaxCapacity)
     {
+        if(id <= 0)
+        {
+            throw new IllegalArgumentException("O ID tem de ser maior que zero!");
+        }
+
+        if(usedIds.contains(id))
+        {
+            throw new IllegalArgumentException("Já existe uma subestação com este ID!");
+        }
+
         if (tensions == null || tensions.isEmpty())
         {
             throw new IllegalArgumentException("É obrigatória pelo menos uma tensão.");
         }
+
         tensions.forEach(this::addSupportedTension);
         setMWValue(mwMaxCapacity);
+
         this.idValue = id;
-        this.name = getId();
+        usedIds.add(id);
+
+        this.name = getName();
+
         nextIdValue = Math.max(nextIdValue, idValue + 1);
     }
 
@@ -68,16 +90,16 @@ public class Substation extends ElectricalComponent
      * @return id no formato {@code S<n>}
      */
     @Override
-    public String getId()
+    public int getId()
     {
-        return "" + idChar + idValue;
+        return this.idValue;
     }
 
     /** {@inheritDoc} */
     @Override
     public String getName()
     {
-        return name;
+        return String.format("%s%d", this.idChar, getId());
     }
 
     /**

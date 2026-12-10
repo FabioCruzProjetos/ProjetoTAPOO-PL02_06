@@ -9,7 +9,7 @@ import java.util.Objects;
  */
 public class PowerLine
 {
-    private final String id;
+    private final int id;
     private double size;
     private Tension kvTension;
     private double mwMaxCapacity;
@@ -25,12 +25,8 @@ public class PowerLine
      * @throws IllegalArgumentException se o id vier nulo ou em branco, se a tensão for nula, ou se o comprimento ou a capacidade
      * não forem números positivos
      */
-    public PowerLine(String id, double size, Tension tension, double mwMaxCapacity)
+    public PowerLine(int id, double size, Tension tension, double mwMaxCapacity)
     {
-        if (id == null || id.isBlank())
-        {
-            throw new IllegalArgumentException("O identificador da linha é obrigatório.");
-        }
         validateSize(size);
         validateTension(tension);
         validateMaxCapacity(mwMaxCapacity);
@@ -71,10 +67,12 @@ public class PowerLine
      *
      * @return id da linha
      */
-    public String getId()
+    public int getId()
     {
-        return id;
+        return this.id;
     }
+
+
 
     /**
      * Comprimento da linha.
@@ -174,7 +172,7 @@ public class PowerLine
     {
         if (this == obj) return true;
         if (!(obj instanceof PowerLine other)) return false;
-        return id.equals(other.id);
+        return id == other.id;
     }
 
     /**
@@ -193,9 +191,5 @@ public class PowerLine
      *
      * @return id da linha
      */
-    @Override
-    public String toString()
-    {
-        return id;
-    }
+
 }

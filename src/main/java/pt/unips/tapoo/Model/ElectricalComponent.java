@@ -13,7 +13,7 @@ public abstract class  ElectricalComponent
      *
      * @return letra do tipo seguida de um número
      */
-    public abstract String getId();
+    public abstract int getId();
 
     /**
      * Nome do componente. Enquanto ninguém o mudar, é igual ao id.
@@ -41,7 +41,7 @@ public abstract class  ElectricalComponent
     {
         if (this == obj) return true;
         if (!(obj instanceof ElectricalComponent other)) return false;
-        return getId().equals(other.getId());
+        return getId() == other.getId();
     }
 
     /**
@@ -49,21 +49,7 @@ public abstract class  ElectricalComponent
      *
      * @return hash do id
      */
-    @Override
-    public int hashCode()
-    {
-        return getId().hashCode();
-    }
 
-    /**
-     * O id, que é o texto que aparece no grafo.
-     *
-     * @return id do componente
-     */
-    @Override
-    public String toString()
-    {
-        return getId();
-    }
+
 }
 

@@ -1,5 +1,8 @@
 package pt.unips.tapoo.Model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Gerador. Só se liga a subestações, e a linha tem de ter a mesma tensão que ele.
  *
@@ -7,6 +10,7 @@ package pt.unips.tapoo.Model;
  */
 public class Generator extends ElectricalComponent
 {
+    private static final Set<Integer> usedIds = new HashSet<>();
     /** Próximo número livre para um gerador criado sem id. */
     private static int nextIdValue = 1;
 
@@ -27,8 +31,11 @@ public class Generator extends ElectricalComponent
     {
         setKvConnectTension(tension);
         setMwMaxProduction(mwMaxProduction);
+
         this.idValue = nextIdValue++;
-        this.name = getId();
+        usedIds.add(this.idValue);
+
+        this.name = getName();
     }
 
     /**
@@ -42,10 +49,24 @@ public class Generator extends ElectricalComponent
      */
     public Generator(int idValue, Tension tension, double mwMaxProduction)
     {
+        if(idValue <= 0)
+        {
+            throw new IllegalArgumentException("O ID tem de ser maior que zero!");
+        }
+
+        if(usedIds.contains(idValue))
+        {
+            throw new IllegalArgumentException("Já existe um gerador com este ID!");
+        }
+
         setKvConnectTension(tension);
         setMwMaxProduction(mwMaxProduction);
+
         this.idValue = idValue;
-        this.name = getId();
+        usedIds.add(idValue);
+
+        this.name = getName();
+
         nextIdValue = Math.max(nextIdValue, idValue + 1);
     }
 
@@ -55,15 +76,16 @@ public class Generator extends ElectricalComponent
      * @return id no formato {@code G<n>}
      */
     @Override
-    public String getId()
-        {
-            return String.format("%c%d", idChar, idValue);
-        }
+    public int getId()
+    {
+        return this.idValue;
+    }
 
     /** {@inheritDoc} */
     @Override
-    public String getName() {
-        return name;
+    public String getName()
+    {
+        return String.format("%s%d", this.idChar, getId());
     }
 
     /**

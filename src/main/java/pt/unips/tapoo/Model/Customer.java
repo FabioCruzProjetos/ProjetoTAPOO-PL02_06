@@ -1,5 +1,8 @@
 package pt.unips.tapoo.Model;
 
+import java.util.HashSet;
+import java.util.Set;
+
 /**
  * Consumidor, que é o ponto da rede que precisa receber energia. Tal como o gerador, liga-se só a subestações e com a sua própria tensão.
  *
@@ -7,6 +10,7 @@ package pt.unips.tapoo.Model;
  */
 public class Customer extends ElectricalComponent
 {
+    private static final Set<Integer> usedIds = new HashSet<>();
     /** Próximo número livre para um consumidor criado sem id. */
     private static int nextIdValue = 1;
 
@@ -27,8 +31,11 @@ public class Customer extends ElectricalComponent
     {
         setKVValue(tension);
         setMWValue(mwRequiredPower);
+
         this.idValue = nextIdValue++;
-        this.name = getId();
+        usedIds.add(this.idValue);
+
+        this.name = getName();
     }
 
 
@@ -42,10 +49,24 @@ public class Customer extends ElectricalComponent
      */
     public Customer(int idValue, Tension tension, double mwRequiredPower)
     {
+        if(idValue <= 0)
+        {
+            throw new IllegalArgumentException("O ID tem de ser maior que zero!");
+        }
+
+        if(usedIds.contains(idValue))
+        {
+            throw new IllegalArgumentException("Já existe um consumidor com este ID!");
+        }
+
         setKVValue(tension);
         setMWValue(mwRequiredPower);
+
         this.idValue = idValue;
-        this.name = getId();
+        usedIds.add(idValue);
+
+        this.name = getName();
+
         nextIdValue = Math.max(nextIdValue, idValue + 1);
     }
 
@@ -55,16 +76,16 @@ public class Customer extends ElectricalComponent
      * @return id no formato {@code C<n>}
      */
     @Override
-    public String getId()
+    public int getId()
     {
-        return "" + idChar + idValue;
+        return this.idValue;
     }
 
     /** {@inheritDoc} */
     @Override
     public String getName()
     {
-        return name;
+        return String.format("%s%d", this.idChar, getId());
     }
 
     /**
