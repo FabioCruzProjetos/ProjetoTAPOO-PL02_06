@@ -170,21 +170,7 @@ public class Substation extends ElectricalComponent
         kvSupportedTensions.remove(tension);
     }
 
-    /**
-     * Muda o nome.
-     * O id fica igual.
-     *
-     * @param name novo nome
-     * @throws IllegalArgumentException se o nome for nulo ou vazio
-     */
-    public void setName(String name)
-    {
-        if(name == null || name.isEmpty())
-        {
-            throw new IllegalArgumentException("O nome não pode ser nulo");
-        }
-        this.name = name;
-    }
+
 
     /**
      * Diz se a tensão está na lista das suportadas.

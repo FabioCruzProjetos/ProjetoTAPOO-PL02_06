@@ -6,7 +6,7 @@
 |---|---|
 | **Concluído** | Modelo de domínio: `Tension`, `ElectricalComponent`, `Generator`, `Substation`, `Customer`, `PowerLine` |
 | **Concluído** | Testes unitários de `Generator`, `Substation` e `Customer` |
-| **Em desenvolvimento** | Testes de `PowerLine` |
+| **Concluído** | Testes de `PowerLine` |
 | **Em desenvolvimento** | `ElectricalNetwork` e ligação à SmartGraph |
 | **Por iniciar** | `NetworkValidator` e `NetworkManager` |
 | **Por iniciar** | Undo multinível (Memento) |

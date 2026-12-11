@@ -1,5 +1,6 @@
 package pt.unips.tapoo.Model;
-
+import java.util.Set;
+import java.util.HashSet;
 import java.util.Objects;
 
 /**
@@ -9,6 +10,8 @@ import java.util.Objects;
  */
 public class PowerLine
 {
+    private static int nextIdValue = 1;
+    private static final Set<Integer> usedIds = new HashSet<>();
     private final int id;
     private double size;
     private Tension kvTension;
@@ -16,26 +19,64 @@ public class PowerLine
     private boolean isActive;
 
     /**
-     * Cria uma linha, já em serviço.
+     * Cria uma linha com o próximo ID livre e coloca-a imediatamente em serviço.
      *
-     * @param id id da linha, como {@code "L1"}
      * @param size comprimento, em km
      * @param tension tensão da linha
      * @param mwMaxCapacity capacidade máxima, em MW
-     * @throws IllegalArgumentException se o id vier nulo ou em branco, se a tensão for nula, ou se o comprimento ou a capacidade
-     * não forem números positivos
+     * @throws IllegalArgumentException se a tensão for nula ou se o comprimento ou a capacidade não forem números positivos
      */
-    public PowerLine(int id, double size, Tension tension, double mwMaxCapacity)
+    public PowerLine(double size, Tension tension, double mwMaxCapacity)
     {
         validateSize(size);
         validateTension(tension);
         validateMaxCapacity(mwMaxCapacity);
 
-        this.id = id;
+        this.id = nextIdValue++;
+        usedIds.add(this.id);
+
         this.size = size;
         this.kvTension = tension;
         this.mwMaxCapacity = mwMaxCapacity;
         this.isActive = true;
+    }
+
+    /**
+     * Cria uma linha com um ID escolhido (importação, undo).
+     * O contador passa à frente deste ID, se ainda não tiver passado.
+     *
+     * @param id número identificador da linha (por exemplo, {@code 1} corresponde a {@code L1})
+     * @param size comprimento, em km
+     * @param tension tensão da linha
+     * @param mwMaxCapacity capacidade máxima, em MW
+     * @throws IllegalArgumentException se o ID for menor ou igual a zero, se já existir,
+     * se a tensão for nula ou se o comprimento ou a capacidade não forem números positivos
+     */
+    public PowerLine(int id, double size, Tension tension, double mwMaxCapacity)
+    {
+        if(id <= 0)
+        {
+            throw new IllegalArgumentException("O ID tem de ser maior que zero!");
+        }
+
+        if(usedIds.contains(id))
+        {
+            throw new IllegalArgumentException("Já existe uma linha com este ID!");
+        }
+
+        validateSize(size);
+        validateTension(tension);
+        validateMaxCapacity(mwMaxCapacity);
+
+        this.id = id;
+        usedIds.add(id);
+
+        this.size = size;
+        this.kvTension = tension;
+        this.mwMaxCapacity = mwMaxCapacity;
+        this.isActive = true;
+
+        nextIdValue = Math.max(nextIdValue, id + 1);
     }
 
     private static void validateSize(double size)
@@ -70,6 +111,17 @@ public class PowerLine
     public int getId()
     {
         return this.id;
+    }
+
+    /**
+     * Nome da linha, composto pela letra L e pelo seu ID.
+     *
+     * @return nome da linha no formato {@code L<n>}
+     */
+
+    public String getName()
+    {
+        return String.format("L%d", getId());
     }
 
 

@@ -145,14 +145,7 @@ public class Customer extends ElectricalComponent
      * @param name novo nome
      * @throws IllegalArgumentException se o nome for nulo ou vazio
      */
-    public void setName(String name)
-    {
-        if(name == null || name.isEmpty())
-        {
-            throw new IllegalArgumentException("O nome não pode ser nulo");
-        }
-        this.name = name;
-    }
+
 
     /**
      * Só aceita a própria tensão de ligação, tal como o gerador.
