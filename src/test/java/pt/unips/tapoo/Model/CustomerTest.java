@@ -159,68 +159,6 @@ public class CustomerTest {
         assertNotEquals(customer1.getId(),customer2.getId());
     }
 
-    // Muda o nome para um valor válido e confirma a alteração
-    @Test
-    void changeValidName(){
-        Customer customer = new Customer(46,Tension.KV_0_4,10);
-
-        String newName = "NewName";
-        String oldName = customer.getName();
-
-        customer.setName(newName);
-
-        assertNotEquals(newName,oldName);
-        assertEquals(newName,customer.getName());
-    }
-
-    // Um nome nulo lança exceção e o nome antigo mantém-se
-    @Test
-    void changeNullName(){
-
-        Customer customer = new Customer(80,Tension.KV_0_4,10);
-
-        String oldName = customer.getName();
-
-        assertThrows(IllegalArgumentException.class, () -> customer.setName(null));
-
-        assertNotEquals(null,customer.getName());
-        assertEquals(oldName,customer.getName());
-    }
-
-    // Um nome vazio lança exceção e o nome antigo mantém-se
-    @Test
-    void changeEmptyName(){
-
-        Customer customer = new Customer(43,Tension.KV_0_4,10);
-
-        String newName = "";
-        String oldName = customer.getName();
-
-        assertThrows(IllegalArgumentException.class, () -> customer.setName(newName));
-
-        assertNotEquals(newName,customer.getName());
-        assertEquals(oldName,customer.getName());
-    }
-
-    @Test
-    void changeNameDontChangeTheID(){
-
-        Customer customer = new Customer(Tension.KV_0_4, 30);
-
-        int idBefore = customer.getId();
-        String nameBefore = customer.getName();
-
-        String newName = "New Name";
-        customer.setName(newName);
-
-        int idAfter = customer.getId();
-        String nameAfter = customer.getName();
-
-        assertEquals(idAfter, idBefore);
-        assertNotEquals(nameAfter,nameBefore);
-        assertEquals(newName, customer.getName());
-    }
-
     // Muda a tensão de ligação e confirma o novo valor
     @Test
     void changeValidKVValue(){

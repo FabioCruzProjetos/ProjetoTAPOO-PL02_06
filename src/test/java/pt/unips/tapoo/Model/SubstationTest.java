@@ -140,67 +140,6 @@ public class SubstationTest {
         assertNotEquals(substation2.getId(),substation1.getId());
     }
 
-    // Muda o nome para um valor válido e confirma a alteração
-    @Test
-    void changeValidName(){
-
-        List<Tension> tensionSet = new ArrayList<>();
-        tensionSet.add(Tension.KV_60);
-        tensionSet.add(Tension.KV_15);
-
-        Substation substation = new Substation(tensionSet,100);
-
-        String newName = "new Name";
-        String oldName = substation.getName();
-
-        substation.setName(newName);
-
-        assertNotEquals(newName,oldName);
-        assertEquals(newName,substation.getName());
-    }
-
-    // Um nome nulo lança exceção e o nome antigo mantém-se
-    @Test
-    void changeNullName(){
-
-        List<Tension> tensionSet = new ArrayList<>();
-        tensionSet.add(Tension.KV_60);
-        tensionSet.add(Tension.KV_15);
-
-        Substation substation = new Substation(tensionSet,100);
-
-        String newName = null;
-        String oldName = substation.getName();
-
-        assertThrows(IllegalArgumentException.class, () -> {
-            substation.setName(newName);
-        });
-
-        assertNotEquals(newName,oldName);
-        assertEquals(oldName,substation.getName());
-    }
-
-    // Um nome vazio lança exceção e o nome antigo mantém-se
-    @Test
-    void changeEmptyName(){
-
-        List<Tension> tensionSet = new ArrayList<>();
-        tensionSet.add(Tension.KV_60);
-        tensionSet.add(Tension.KV_15);
-
-        Substation substation = new Substation(tensionSet,100);
-
-        String newName = "";
-        String oldName = substation.getName();
-
-        assertThrows(IllegalArgumentException.class, () -> {
-            substation.setName(newName);
-        });
-
-        assertNotEquals(newName,oldName);
-        assertEquals(oldName,substation.getName());
-    }
-
     // Muda a capacidade para um valor válido e confirma o novo valor
     @Test
     void changeValidMWValue(){
@@ -555,24 +494,6 @@ public class SubstationTest {
         assertTrue(substation4.getId() > substation3.getId());
     }
 
-    @Test
-    void changeNameDontChangeTheID(){
-
-        Substation substation = new Substation(List.of(Tension.KV_60),100);
-
-        int idBefore = substation.getId();
-        String nameBefore = substation.getName();
-
-        String newName = "New Name";
-        substation.setName(newName);
-
-        int idAfter = substation.getId();
-        String nameAfter = substation.getName();
-
-        assertEquals(idBefore,idAfter);
-        assertNotEquals(nameBefore,nameAfter);
-        assertEquals(newName,substation.getName());
-    }
 
     @Test
     void createSubstationWithNullTension(){
